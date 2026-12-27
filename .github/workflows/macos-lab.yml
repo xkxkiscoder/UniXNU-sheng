@@ -213,6 +213,12 @@ jobs:
             ${{ steps.refs.outputs.work_dir }}/tree/.cache/fakeroot
             ${{ steps.refs.outputs.work_dir }}/tree/build/xnu
 
+      - name: Restore preserved 210 GiB Data seed
+        run: |
+          WORK_DIR="UniXNU/out/sheng/macos-27.3-26C5035r/sheng_macos"
+          mkdir -p "$WORK_DIR/runtime"
+          curl -fsSL -o "$WORK_DIR/runtime/data.dbr" "https://github.com/xkxkiscoder/UniXNU-sheng/releases/download/seed-210g/data-210g-57000cb5.dbr"
+          echo "57000cb5eb8153e99a92d56d059f7e1715fcc449a48bef0cea3ede6b534a4445  $WORK_DIR/runtime/data.dbr" | sha256sum -c -
       - name: Prepare installation
         working-directory: UniXNU
         env:
